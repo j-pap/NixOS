@@ -3,9 +3,9 @@
   buildFirefoxXpiAddon,
 }:
 let
-  version = "4.4.5.0";
-  commit = "a1ca3e6d640a0312e8104546ea2d7ae631d08432";
-  sha256 = "sha256-9Do2kP9VEHwIydxy8y4W/Rg2QzaAXgviDjPmUJXLaM8=";
+  version = "4.4.9.0";
+  commit = "59c60ae73cef56ffabae87b39bfe4141dc9ad886";
+  sha256 = "sha256-xdkB3UGwZI7awLXOh3zT4sulH/FzLzcgbrpNx/oqzTA=";
 in
 buildFirefoxXpiAddon {
   pname = "bypass-paywalls-clean";

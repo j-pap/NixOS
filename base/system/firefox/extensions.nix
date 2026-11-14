@@ -1,11 +1,14 @@
+{
+  lib,
+  ...
+}:
 let
-  mkExt = guid: {
-    name = guid;
-    value = {
+  mkExt =
+    guid:
+    lib.nameValuePair guid {
       install_url = "https://addons.mozilla.org/en-US/firefox/downloads/latest/${guid}/latest.xpi";
       installation_mode = "force_installed";
     };
-  };
 in
 builtins.listToAttrs [
   (mkExt "{d634138d-c276-4fc8-924b-40a0ea21d284}") # 1Password
@@ -14,6 +17,8 @@ builtins.listToAttrs [
   (mkExt "addon@darkreader.org") # Dark Reader
   (mkExt "@testpilot-containers") # Firefox Multi-Account Containters
   (mkExt "firefoxpwa@filips.si") # Firefox PWA
+  (mkExt "jordanlinkwarden@gmail.com") # Linkwarden
+  (mkExt "clipper@obsidian.md") # Obsidian Web Clipper
   (mkExt "vpn@proton.ch") # Proton VPN
   (mkExt "addon@simplelogin") # SimpleLogin
   (mkExt "sponsorBlocker@ajay.app") # SponsorBlock

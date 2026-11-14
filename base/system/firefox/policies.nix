@@ -1,4 +1,8 @@
 {
+  lib,
+  ...
+}:
+{
   AutofillAddressEnabled = false;
   AutofillCreditCardEnabled = false;
   DisableFeedbackCommands = true;
@@ -19,7 +23,7 @@
     EmailTracking = true;
     Fingerprinting = true;
   };
-  ExtensionSettings = import ./extensions.nix;
+  ExtensionSettings = import ./extensions.nix { inherit lib; };
   ExtensionUpdate = false;
   FirefoxHome = {
     Locked = true;

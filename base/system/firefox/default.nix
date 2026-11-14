@@ -36,7 +36,7 @@ in
           ++ lib.optionals (config.programs.firefoxpwa.enable) [
             config.programs.firefoxpwa.package
           ];
-        policies = import ./policies.nix;
+        policies = import ./policies.nix { inherit lib; };
         profiles.${flk.user} = {
           id = 0;
           name = osConfig.users.users.${flk.user}.description;
