@@ -5,33 +5,47 @@
   python3,
   librsvg,
   xcursorgen,
-  variant ? "Bibata-Modern-Classic",
+  withHypr ? true,
+  withSvg ? false,
+  withX11 ? false,
+  variant ? "Bibata-Modern-Classic", # Bibata-(Modern/Original)-(Classic/Ice/Amber)[-Right]
 }:
+
+assert lib.assertMsg (withHypr || withSvg || withX11)
+  "At least one cursor type (withHypr, withSvg, or withX11) must be set to true in order to build this package.";
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "bibata-hyprcursor";
-  version = "1.0.0";
+  version = "1.1.0";
+
   src = fetchFromGitHub {
     owner = "rtgiskard";
     repo = "bibata_cursor";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-p36pHyoVOcDPm/tbk8YKsL+ItTaVKrGTfQ8zp022mGA=";
+    hash = "sha256-Ro/upo5PVzw/fDdEbbKINWyyI+tf/7vdLj/RuS2Q060=";
   };
 
   postPatch = "patchShebangs ./src/cursor_utils.py";
 
   nativeBuildInputs = [
     python3
-    #librsvg # x11
-    #xcursorgen # x11
+  ]
+  ++ lib.optionals withX11 [
+    librsvg
+    xcursorgen
   ];
 
   buildPhase = ''
     runHook preBuild
 
-    # --hypr supports Hyprland; --x11 supports XCursor
-    # --theme builds a specific theme rather than the default Moderns: Classic/Ice/Amber
-    ./src/cursor_utils.py --hypr --theme ${variant} --out-dir ./out
+    ./src/cursor_utils.py \
+  ''
+  + lib.optionalString withHypr "  --hypr \\\n"
+  + lib.optionalString withSvg "  --svg \\\n"
+  + lib.optionalString withX11 "  --x11 \\\n"
+  + ''
+      --theme ${variant} \
+      --out-dir ./out
 
     runHook postBuild
   '';
@@ -46,7 +60,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   '';
 
   meta = {
-    description = "Bibata Cursor, with support for hyprcursor and Xcursor";
+    description = "Bibata Cursor, with support for svg cursor, hyprcursor and Xcursor";
     homepage = "https://github.com/rtgiskard/bibata_cursor";
     license = lib.licenses.gpl3;
     platforms = lib.platforms.linux;
