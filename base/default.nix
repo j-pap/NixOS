@@ -111,6 +111,7 @@ in
           lm_sensors # Sensors | `sensors-detect`
           lshw # Summary
           nvme-cli # Manage NVMe
+          nvtop # GPU stats
           pciutils # Manage PCI | `lspci`
           usbutils # Manage USB | `lsusb`
           vdpauinfo # VDPAU
@@ -156,7 +157,7 @@ in
           bootdev-cli # CLI tool
           cht-sh # Cheat sheet
           coreutils # GNU utilities
-          #devenv           # Declarative development environments
+          # devenv # Declarative development environments
           dust # Disk usage
           eza # ls/tree replacement | `eza` or `exa`
           fastfetch # Faster system info
@@ -184,7 +185,7 @@ in
           zellij # Tmux alternative
 
           # Theming
-          #variety          # Wallpapers
+          # variety # Wallpapers
           ;
 
         inherit (pkgs.hunspellDicts)

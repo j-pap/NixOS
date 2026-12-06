@@ -13,7 +13,6 @@ in
   config = lib.mkIf (cfg.enable) {
     environment.systemPackages =
       builtins.attrValues {
-        inherit (pkgs.nvtopPackages) amd; # GPU stats
         inherit (pkgs)
           amdgpu_top # GPU stats
 
@@ -55,7 +54,7 @@ in
     services = {
       lact = {
         enable = true; # AMDGPU controller
-        #settings = { };
+        # settings = { };
       };
 
       xserver.videoDrivers = lib.mkDefault [

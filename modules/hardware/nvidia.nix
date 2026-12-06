@@ -20,7 +20,6 @@ in
         etc."libva.conf".text = "LIBVA_MESSAGING_LEVEL=1"; # Suppress Firefox's libva logging
         systemPackages = [
           pkgs.egl-wayland
-          pkgs.nvtopPackages.nvidia
         ];
         variables = {
           # Wayland
@@ -64,7 +63,7 @@ in
       services.xserver.videoDrivers = [ "nvidia" ];
     })
 
-    #(lib.mkIf (cfg.enable && flk.de.hyprland.enable) { })
+    # (lib.mkIf (cfg.enable && flk.de.hyprland.enable) { })
 
     (lib.mkIf (cfg.enable && flk.de.kde.enable && !config.hardware.nvidia.open) {
       # Disable GSP - Smoother Wayland experience

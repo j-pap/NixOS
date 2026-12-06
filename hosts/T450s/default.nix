@@ -17,10 +17,10 @@
     "1password".enable = true;
 
     de = {
-      #cosmic.enable = true;
-      #gnome.enable = true;
+      # cosmic.enable = true;
+      # gnome.enable = true;
       hyprland.enable = true;
-      #kde.enable = true;
+      # kde.enable = true;
     };
 
     hw.bluetooth.enable = false;
@@ -35,13 +35,13 @@
         scale = "1.25";
       };
       theme = {
-        #dark = "";
-        #light = "";
+        # dark = "";
+        # light = "";
       };
       wallpaper = {
         dark = "${pkgs.gnome-backgrounds}/share/backgrounds/gnome/blobs-d.svg";
         light = "${pkgs.gnome-backgrounds}/share/backgrounds/gnome/blobs-l.svg";
-        #login = ./wallpaper/login.png;
+        # login = ./wallpaper/login.png;
       };
     };
   };
@@ -50,9 +50,7 @@
   # System Packages / Variables
   ##########################################################
   environment = {
-    systemPackages = [
-      pkgs.nvtopPackages.intel
-    ];
+    systemPackages = [ ];
     variables.MOZ_DRM_DEVICE = "/dev/dri/by-path/pci-0000:00:02.0-render"; # Set Firefox to use GPU for video codecs
   };
 
@@ -108,12 +106,12 @@
         );
 
       wayland.windowManager.hyprland.settings.bindd = [
-        #", XF86Display, Presentation mode, , "
-        #", XF86WLAN, Airplane mode, , " # Disables wifi by default
-        #", XF86Tools, Settings, , "
-        #", XF86Search, App search, , "
-        #", XF86LaunchA, App launcher, exec, rofi -show drun"
-        #", XF86Explorer, File explorer, exec, kitty spf"
+        # ", XF86Display, Presentation mode, , "
+        # ", XF86WLAN, Airplane mode, , " # Disables wifi by default
+        # ", XF86Tools, Settings, , "
+        # ", XF86Search, App search, , "
+        # ", XF86LaunchA, App launcher, exec, rofi -show drun"
+        # ", XF86Explorer, File explorer, exec, kitty spf"
       ];
     })
 
