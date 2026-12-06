@@ -3,7 +3,7 @@
   ./bat.nix
   ./btop.nix
   ./fastfetch.nix
-  ./firefoxpwa
+  # ./firefoxpwa
   ./kitty.nix
   ./nixvim
   ./starship.nix

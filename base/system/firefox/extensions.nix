@@ -16,7 +16,7 @@ builtins.listToAttrs [
   (mkExt "CanvasBlocker@kkapsner.de") # CanvasBlocker
   (mkExt "addon@darkreader.org") # Dark Reader
   (mkExt "@testpilot-containers") # Firefox Multi-Account Containters
-  (mkExt "firefoxpwa@filips.si") # Firefox PWA
+  # (mkExt "firefoxpwa@filips.si") # Firefox PWA
   (mkExt "jordanlinkwarden@gmail.com") # Linkwarden
   (mkExt "clipper@obsidian.md") # Obsidian Web Clipper
   (mkExt "vpn@proton.ch") # Proton VPN
