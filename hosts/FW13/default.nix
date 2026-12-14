@@ -25,7 +25,7 @@ in
     gaming.enable = true;
     protonmail.enable = true;
     protonvpn.enable = true;
-    #stylix.enable = true;
+    # stylix.enable = true;
     syncthing.enable = true;
     vm.enable = true;
     yubikey.enable = true;
@@ -33,7 +33,7 @@ in
     terminal = "kitty";
 
     de = {
-      #cosmic.enable = true;
+      # cosmic.enable = true;
       gnome.enable = true;
     };
 
@@ -46,20 +46,20 @@ in
     host = {
       isLaptop = true;
       monitor = {
-        #name = "";
+        # name = "";
         width = "2256";
         height = "1504";
         refresh = "60";
         scale = "1.3333333730697632";
       };
       theme = {
-        #dark = "";
-        #light = "";
+        # dark = "";
+        # light = "";
       };
       wallpaper = {
         dark = ./wallpaper/dark.png;
         light = ./wallpaper/light.png;
-        #login = ./wallpaper/login.png;
+        # login = ./wallpaper/login.png;
       };
     };
   };
@@ -79,7 +79,7 @@ in
           thunderbird-latest # Email client
 
           # Framework Hardware
-          # amd-debug-tools # s2idle | `amd-`
+          amd-debug-tools # s2idle | `amd-`
           fw-ectool # Embedded controller
           sbctl # Secure boot key manager
 
@@ -106,7 +106,6 @@ in
           obsidian # Markdown notes
           ;
       }
-      ++ [ pkgs.stable.amd-debug-tools ]
       ++ lib.optionals (config.services.fprintd.enable) [
         (pkgs.callPackage ./fprint-clear-storage.nix { }) # Clear fingerprint history
       ];
@@ -127,7 +126,7 @@ in
       easyPreset = "fw13-easy-effects";
     in
     {
-      #imports = [ ./fetch-logo.nix ];
+      # imports = [ ./fetch-logo.nix ];
 
       programs.mangohud.settings.pci_dev = "0:c1:00.0"; # `lspci -D | grep -i vga`
 
@@ -174,7 +173,7 @@ in
 
   services = {
     fprintd.enable = lib.mkForce useFP; # `fprintd-enroll`
-    #fwupd.extraRemotes = [ "lvfs-testing" ];
+    # fwupd.extraRemotes = [ "lvfs-testing" ];
 
     logind.settings.Login = {
       HandleLidSwitch = "suspend";
@@ -231,6 +230,14 @@ in
       backend = "iwd"; # iwd performs better on AMD FW models
       macAddress = "stable-ssid";
       powersave = false;
+    };
+    wireless.iwd = {
+      enable = lib.mkIf (config.networking.networkmanager.wifi.backend == "iwd") true;
+      settings = {
+        DriverQuirks.PowerSaveDisable = "?*";
+        General.AddressRandomization = "network";
+        Network.EnableIPv6 = config.networking.enableIPv6;
+      };
     };
   };
 
